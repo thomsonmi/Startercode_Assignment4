@@ -11,7 +11,6 @@ def test_underage_customer():
     res=BookingSystem().book_ticket(Customer('Tim',10),Movie('The Batman',20),1)
     assert not res['success']
 
-
 def test_acceptance_successful_standard_booking():
     driver = BookingDriver()
 
@@ -107,4 +106,3 @@ def test_acceptance_sold_out_movie_fails():
     assert driver.is_booking_successful() is False
     assert driver.get_booking_message() == "Movie sold out"
     assert driver.get_remaining_seats() == 0
-    
